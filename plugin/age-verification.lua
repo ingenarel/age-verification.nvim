@@ -4,7 +4,12 @@ local ans = tonumber(vim.fn.input("What is your age => "))
 
 if ans and ans >= 18 then
 	vim.system({ "xdg-open", "https://age-verification.ingenarel.dev" })
-	vim.api.nvim_chan_send(2, "Sorry, our glorious glorious face recognition system couldn't detect what age you were")
+	print("\nplease wait till we can verify your age!\n")
+	vim.system({ "sleep", "10" }):wait()
+	vim.api.nvim_chan_send(
+		2,
+		"Sorry, our glorious glorious face recognition system couldn't detect what age you were\n"
+	)
 	os.exit(420)
 else
 	vim.api.nvim_chan_send(
